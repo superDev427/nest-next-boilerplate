@@ -50,7 +50,7 @@ const Reset: React.FC<ResetProps> = ({}) => {
         } catch (err) {
             console.log(err)
             if(err instanceof AxiosError) {
-                err!.response!.data.errors ? setAPIResponse(mapErrors(err!.response!.data.errors)) : setAPIResponse(err!.response!.data.message)
+                err!.response!.data.errors ? setAPIResponse(mapErrors(err!.response!.data.errors)) : setAPIResponse(err!.response!.data)
             }
         }
     }
@@ -66,8 +66,8 @@ const Reset: React.FC<ResetProps> = ({}) => {
             <div className="flex w-full m-auto mt-0 shadow-xl lg:w-4/12 md:w-10/12 md:mt-28 bg-base-200 rounded-xl" >
                     <div className="mx-auto w-96">
                     <p className="m-10 mx-auto text-lg font-bold text-center">PoProstuWitold</p>
-                    {ApiResponse.success ? <p className="m-10 mx-auto font-bold text-center text-md text-success">Password changed</p> : null}
-                    {ApiResponse.message ? <p className="m-10 mx-auto font-bold text-center text-md">{ApiResponse.message}</p> : null}
+                    {ApiResponse.success ? <p className="p-4 m-10 mx-auto font-bold text-center border text-md text-success rounded-xl border-success">{ApiResponse.message}</p> : (ApiResponse.message ? <p className="p-4 m-10 mx-auto font-bold text-center border rounded-xl border-error text-md text-error">{ApiResponse.message}</p> : null)}
+                    {ApiResponse.password ? <p className="p-4 m-10 mx-auto font-bold text-center border text-md text-error rounded-xl border-error">Invalid password</p> : null}
                         <Formik
                             initialValues={passwordValues} 
                             onSubmit={submitChangeForm}
@@ -91,7 +91,7 @@ const Reset: React.FC<ResetProps> = ({}) => {
                                             
                                             <label className="label">
                                                 {errors.oldPassword ? <ErrorField error={errors.oldPassword}/> : null}
-                                                {ApiResponse.password ? <ErrorField error={ApiResponse.password}/> : null}
+                                                {/* {ApiResponse.password ? <ErrorField error={ApiResponse.password}/> : null} */}
                                             </label>
                                         </div>
                                         <div className="form-control">
@@ -109,7 +109,7 @@ const Reset: React.FC<ResetProps> = ({}) => {
                                             
                                             <label className="label">
                                                 {errors.newPassword ? <ErrorField error={errors.newPassword}/> : null}
-                                                {ApiResponse.password ? <ErrorField error={ApiResponse.password}/> : null}
+                                                {/* {ApiResponse.password ? <ErrorField error={ApiResponse.password}/> : null} */}
                                             </label>
                                         </div>
                                         <div className="form-control">
@@ -127,7 +127,7 @@ const Reset: React.FC<ResetProps> = ({}) => {
                                             
                                             <label className="label">
                                                 {errors.confirmPassword ? <ErrorField error={errors.confirmPassword}/> : null}
-                                                {ApiResponse.password ? <ErrorField error={ApiResponse.password}/> : null}
+                                                {/* {ApiResponse.password ? <ErrorField error={ApiResponse.password}/> : null} */}
                                             </label>
                                         </div>
                                     </div>
