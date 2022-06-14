@@ -39,9 +39,6 @@ export class CreateAccountDto {
     @IsNotEmpty({
         message: 'First name cannot be empty or whitespace'
     })
-    @NotContains(' ', {
-        message: 'First name cannot be empty or whitespace'
-    })
     @Length(2, 30, {
         message: 'First name must be between 3 and 30 characters long'
     })
@@ -55,9 +52,6 @@ export class CreateAccountDto {
     @IsNotEmpty({
         message: 'Last name cannot be empty or whitespace'
     })
-    @NotContains(' ', {
-        message: 'Last name cannot be empty or whitespace'
-    })
     @Length(3, 50, {
         message: 'Last name must be between 3 and 50 characters long'
     })
@@ -68,9 +62,6 @@ export class CreateAccountDto {
         example: 'JohnDoe2137',
     })
     @IsNotEmpty({
-        message: 'Display name cannot be empty or whitespace'
-    })
-    @NotContains(' ', {
         message: 'Display name cannot be empty or whitespace'
     })
     @Length(3, 50, {
